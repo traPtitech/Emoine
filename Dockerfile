@@ -1,5 +1,5 @@
 FROM node:16-alpine AS client-build
-RUN apk add --update --no-cache openjdk8-jre-base
+RUN apk add --update --no-cache openjdk17-jre-headless
 WORKDIR /github.com/traPtitech/Emoine/client
 COPY ./client/package*.json ./
 COPY ./client/scripts ./scripts
