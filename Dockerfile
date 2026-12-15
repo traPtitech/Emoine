@@ -2,6 +2,7 @@ FROM node:16-alpine AS client-build
 RUN apk add --update --no-cache openjdk17-jre-headless
 WORKDIR /github.com/traPtitech/Emoine/client
 COPY ./client/package*.json ./
+COPY ./client/openapitools.json ./
 COPY ./client/scripts ./scripts
 COPY ./docs ../docs
 RUN npm ci --unsafe-perm
