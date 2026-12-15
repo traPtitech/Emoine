@@ -4,7 +4,7 @@
 
 golang 1.17
 
-node 16
+node 24.24.0
 
 download https://github.com/protocolbuffers/protobuf/releases
 
