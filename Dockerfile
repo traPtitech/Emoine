@@ -10,7 +10,7 @@ COPY ./client .
 ARG HOST
 RUN HOST=$HOST npm run build
 
-FROM golang:1.27.4-alpine AS server-build
+FROM golang:1.27.5-alpine3.25 AS server-build
 RUN apk add --update --no-cache git curl make protoc
 WORKDIR /go/src/github.com/traPtitech/Emoine
 COPY ./go.* ./
@@ -21,7 +21,7 @@ COPY . .
 RUN make proto
 RUN go build
 
-FROM alpine:3.15.0
+FROM alpine:3.25.0
 WORKDIR /app
 RUN apk --update --no-cache add tzdata ca-certificates openssl && \
   cp /usr/share/zoneinfo/Asia/Tokyo /etc/localtime && \
