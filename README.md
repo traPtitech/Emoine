@@ -9,7 +9,8 @@ node 24.24.0
 download https://github.com/protocolbuffers/protobuf/releases
 
 ```shell
-$ go install google.golang.org/protobuf/cmd/protoc-gen-go
+$ export PATH="$(go env GOPATH)/bin:$PATH"
+$ go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
 ```
 
 初回のみ必要

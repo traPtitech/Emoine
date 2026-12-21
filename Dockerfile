@@ -15,7 +15,7 @@ RUN apk add --update --no-cache git curl make protoc
 WORKDIR /go/src/github.com/traPtitech/Emoine
 COPY ./go.* ./
 RUN go mod download
-RUN go install github.com/golang/protobuf/protoc-gen-go@latest
+RUN go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
 RUN mkdir -p ./router/handler
 COPY . .
 RUN make proto
