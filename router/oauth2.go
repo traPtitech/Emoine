@@ -4,7 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
-	"io/ioutil"
+	"io"
 	"log"
 	"net/http"
 	"net/url"
@@ -106,7 +106,7 @@ func requestToken(clientID, code, codeVerifier string) (token string, err error)
 		return "", err
 	}
 
-	data, _ := ioutil.ReadAll(res.Body)
+	data, _ := io.ReadAll(res.Body)
 	tokenInfo := TokenResponse{}
 	if err := json.Unmarshal(data, &tokenInfo); err != nil {
 		return "", err

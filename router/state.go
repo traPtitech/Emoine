@@ -11,7 +11,8 @@ func (h *Handlers) PostState(c echo.Context) error {
 	var newState *State
 
 	state := c.QueryParam("state")
-	if state == "next" {
+	switch state {
+	case "next":
 		switch stateData.GetStatus() {
 		case Status_pause:
 			if stateData.GetPresentationId() == 0 {
@@ -58,7 +59,7 @@ func (h *Handlers) PostState(c echo.Context) error {
 				}
 			}
 		}
-	} else if state == "pause" {
+	case "pause":
 		if stateData.GetStatus() != Status_speaking {
 			return c.NoContent(http.StatusBadRequest)
 		}
@@ -67,7 +68,7 @@ func (h *Handlers) PostState(c echo.Context) error {
 			Info:           "発表一時中断中",
 			PresentationId: stateData.GetPresentationId(),
 		}
-	} else if state == "resume" {
+	case "resume":
 		if stateData.GetStatus() != Status_pause {
 			return c.NoContent(http.StatusBadRequest)
 		}
@@ -76,7 +77,7 @@ func (h *Handlers) PostState(c echo.Context) error {
 			Info:           "発表中",
 			PresentationId: stateData.GetPresentationId(),
 		}
-	} else {
+	default:
 		return c.NoContent(http.StatusBadRequest)
 	}
 

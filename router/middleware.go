@@ -90,7 +90,7 @@ func (h *Handlers) getRequestUserIDFromToken(c echo.Context) (uuid.UUID, error) 
 		return uuid.Nil, nil
 	}
 	if !strings.HasPrefix(authorizationHeader, "Bearer ") {
-		return uuid.Nil, errors.New("Invalid authorization type.")
+		return uuid.Nil, errors.New("invalid authorization type")
 	}
 
 	token := strings.TrimPrefix(authorizationHeader, "Bearer ")
@@ -128,7 +128,7 @@ func (h *Handlers) getRequestUserID(c echo.Context) (uuid.UUID, bool, error) {
 	if len(errs.Errors) == 0 {
 		return uuid.Nil, false, nil
 	}
-	return uuid.Nil, false, echo.NewHTTPError(http.StatusInternalServerError, fmt.Errorf("Failed to get userID: %w", errs))
+	return uuid.Nil, false, echo.NewHTTPError(http.StatusInternalServerError, fmt.Errorf("failed to get userID: %w", errs))
 }
 
 func getUserID(c echo.Context) (uuid.UUID, error) {

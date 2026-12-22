@@ -3,7 +3,7 @@ package utils
 import (
 	"encoding/json"
 	"errors"
-	"io/ioutil"
+	"io"
 	"net/http"
 
 	"github.com/gofrs/uuid"
@@ -46,5 +46,5 @@ func APIGetRequest(token, endpoint string) ([]byte, error) {
 	if res.StatusCode >= 300 {
 		return nil, errors.New(http.StatusText(res.StatusCode))
 	}
-	return ioutil.ReadAll(res.Body)
+	return io.ReadAll(res.Body)
 }

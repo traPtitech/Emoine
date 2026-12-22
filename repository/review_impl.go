@@ -17,14 +17,14 @@ func (repo *SqlxRepository) IsExistReview(userID uuid.UUID, presenID int) (bool,
 
 func (repo *SqlxRepository) CreateReview(review *Review) error {
 	_, err := repo.db.Exec("INSERT INTO `review` (`userId`, `presentationId`, `skill`, `artistry`, `idea`, `presentation`) VALUES (?, ?, ?, ?, ?, ?)",
-		review.UserId, review.PresentationId, review.Score.Skill, review.Score.Artistry, review.Score.Idea, review.Score.Presentation)
+		review.UserId, review.PresentationId, review.Skill, review.Artistry, review.Idea, review.Presentation)
 	return err
 }
 
 func (repo *SqlxRepository) UpdateReview(review *Review) error {
 	fmt.Println(review)
 	_, err := repo.db.Exec("UPDATE `review` SET `skill` = ?, `artistry` = ?, `idea` = ?, `presentation` = ? WHERE `userId` = ? AND `presentationId` = ?",
-		review.Score.Skill, review.Score.Artistry, review.Score.Idea, review.Score.Presentation, review.UserId, review.PresentationId)
+		review.Skill, review.Artistry, review.Idea, review.Presentation, review.UserId, review.PresentationId)
 	return err
 }
 
